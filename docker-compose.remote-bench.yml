@@ -1,0 +1,32 @@
+# The bench alone, for running the experiment from another machine (your computer) against the stack on the
+# server. Use it through ./run.sh remote-* (see README, "Running the bench from another machine").
+#
+# Everything on the server stays bound to the server's localhost; ./run.sh tunnel opens one SSH connection that
+# forwards the app, the database, Redis and the server's Docker API to this machine. The bench container reaches
+# them through host.docker.internal.
+name: acree-decoupling-bench
+
+services:
+  bench:
+    build: ./bench
+    environment:
+      STACK_REMOTE: "1"
+      TARGET_URL: http://host.docker.internal:${APP_TUNNEL_PORT:-18080}
+      DB_HOST: host.docker.internal
+      DB_PORT: ${DB_TUNNEL_PORT:-13306}
+      DB_USER: ${DB_USER:-exp}
+      DB_PASSWORD: ${DB_PASSWORD:?copy the server's .env passwords into this machine's .env}
+      DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-}
+      REDIS_HOST: host.docker.internal
+      REDIS_PORT: ${REDIS_TUNNEL_PORT:-16379}
+      DOCKER_HOST: tcp://host.docker.internal:${DOCKER_TUNNEL_PORT:-23750} # the server's Docker, through the tunnel
+      COMPOSE_PROJECT: acree-decoupling-exp # the stack's containers on the server
+      RESULTS_DIR: /results
+      HOST_LABEL: ${HOST_LABEL:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # Linux; Docker Desktop (macOS/Windows) provides it already
+    volumes:
+      - ./results:/results
+      - ./config:/config:ro
+      - ./db:/db:ro
+      - /proc:/host/proc:ro # this machine (sampled as bench_host); on Docker Desktop, its VM

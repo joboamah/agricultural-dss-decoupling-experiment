@@ -1,0 +1,1190 @@
+{
+  "experiment_id": "full-20261203T025041",
+  "started": "2026-12-03 02:50:45.168672",
+  "host_label": "",
+  "target_url": "http://host.docker.internal:18080",
+  "config": {
+    "name": "full",
+    "seed": 20260707,
+    "devices": 25,
+    "chart_window": 288,
+    "n": 3000,
+    "warmup": 300,
+    "sample_interval_s": 1.0,
+    "request_timeout_s": 60,
+    "drain_timeout_s": 900,
+    "cooldown_s": 20,
+    "publish_skip_rate": 0.05,
+    "outage": {
+      "at_s": 20,
+      "for_s": 30
+    },
+    "verify": {
+      "n": 200,
+      "concurrency": 10
+    },
+    "conditions": [
+      {
+        "scenario": "baseline",
+        "load_model": "closed",
+        "modes": [
+          "sync",
+          "async"
+        ],
+        "levels": [
+          10,
+          50,
+          100,
+          200
+        ],
+        "repetitions": 5
+      },
+      {
+        "scenario": "baseline",
+        "load_model": "open",
+        "modes": [
+          "sync",
+          "async"
+        ],
+        "levels": [
+          10,
+          25,
+          50,
+          100
+        ],
+        "repetitions": 5
+      },
+      {
+        "scenario": "publish_skip",
+        "load_model": "closed",
+        "modes": [
+          "async"
+        ],
+        "levels": [
+          50
+        ],
+        "repetitions": 3
+      },
+      {
+        "scenario": "subscriber_outage",
+        "load_model": "open",
+        "modes": [
+          "async"
+        ],
+        "levels": [
+          25
+        ],
+        "repetitions": 3
+      }
+    ]
+  },
+  "plan": [
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 100.0,
+      "repetition": 3,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-001-sync-baseline-o100-r3"
+    },
+    {
+      "mode": "async",
+      "scenario": "publish_skip",
+      "load_model": "closed",
+      "level": 50.0,
+      "repetition": 1,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-002-async-publish_skip-c50-r1"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 50.0,
+      "repetition": 4,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-003-async-baseline-o50-r4"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 25.0,
+      "repetition": 1,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-004-async-baseline-o25-r1"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 200.0,
+      "repetition": 2,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-005-async-baseline-c200-r2"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 100.0,
+      "repetition": 5,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-006-async-baseline-c100-r5"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 50.0,
+      "repetition": 5,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-007-sync-baseline-o50-r5"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 200.0,
+      "repetition": 3,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-008-async-baseline-c200-r3"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 100.0,
+      "repetition": 2,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-009-async-baseline-c100-r2"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 100.0,
+      "repetition": 5,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-010-async-baseline-o100-r5"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 10.0,
+      "repetition": 4,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-011-async-baseline-o10-r4"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 100.0,
+      "repetition": 5,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-012-sync-baseline-o100-r5"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 200.0,
+      "repetition": 3,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-013-sync-baseline-c200-r3"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 50.0,
+      "repetition": 1,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-014-sync-baseline-c50-r1"
+    },
+    {
+      "mode": "async",
+      "scenario": "subscriber_outage",
+      "load_model": "open",
+      "level": 25.0,
+      "repetition": 1,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-015-async-subscriber_outage-o25-r1"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 200.0,
+      "repetition": 2,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-016-sync-baseline-c200-r2"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 100.0,
+      "repetition": 2,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-017-sync-baseline-c100-r2"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 100.0,
+      "repetition": 2,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-018-async-baseline-o100-r2"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 25.0,
+      "repetition": 1,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-019-sync-baseline-o25-r1"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 10.0,
+      "repetition": 1,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-020-async-baseline-c10-r1"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 100.0,
+      "repetition": 3,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-021-async-baseline-c100-r3"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 10.0,
+      "repetition": 1,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-022-sync-baseline-o10-r1"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 25.0,
+      "repetition": 3,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-023-async-baseline-o25-r3"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 100.0,
+      "repetition": 3,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-024-async-baseline-o100-r3"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 50.0,
+      "repetition": 3,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-025-sync-baseline-c50-r3"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 10.0,
+      "repetition": 3,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-026-sync-baseline-o10-r3"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 50.0,
+      "repetition": 5,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-027-sync-baseline-c50-r5"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 25.0,
+      "repetition": 3,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-028-sync-baseline-o25-r3"
+    },
+    {
+      "mode": "async",
+      "scenario": "publish_skip",
+      "load_model": "closed",
+      "level": 50.0,
+      "repetition": 3,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-029-async-publish_skip-c50-r3"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 50.0,
+      "repetition": 4,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-030-sync-baseline-c50-r4"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 50.0,
+      "repetition": 3,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-031-sync-baseline-o50-r3"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 50.0,
+      "repetition": 3,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-032-async-baseline-c50-r3"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 100.0,
+      "repetition": 1,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-033-sync-baseline-o100-r1"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 100.0,
+      "repetition": 1,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-034-async-baseline-o100-r1"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 10.0,
+      "repetition": 5,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-035-sync-baseline-o10-r5"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 100.0,
+      "repetition": 1,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-036-async-baseline-c100-r1"
+    },
+    {
+      "mode": "async",
+      "scenario": "publish_skip",
+      "load_model": "closed",
+      "level": 50.0,
+      "repetition": 2,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-037-async-publish_skip-c50-r2"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 10.0,
+      "repetition": 4,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-038-sync-baseline-o10-r4"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 50.0,
+      "repetition": 5,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-039-async-baseline-c50-r5"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 100.0,
+      "repetition": 1,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-040-sync-baseline-c100-r1"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 50.0,
+      "repetition": 2,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-041-async-baseline-o50-r2"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 10.0,
+      "repetition": 4,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-042-async-baseline-c10-r4"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 10.0,
+      "repetition": 2,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-043-async-baseline-o10-r2"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 25.0,
+      "repetition": 5,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-044-sync-baseline-o25-r5"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 10.0,
+      "repetition": 2,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-045-sync-baseline-o10-r2"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 100.0,
+      "repetition": 3,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-046-sync-baseline-c100-r3"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 100.0,
+      "repetition": 4,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-047-async-baseline-c100-r4"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 10.0,
+      "repetition": 1,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-048-async-baseline-o10-r1"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 50.0,
+      "repetition": 1,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-049-async-baseline-o50-r1"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 200.0,
+      "repetition": 4,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-050-sync-baseline-c200-r4"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 50.0,
+      "repetition": 5,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-051-async-baseline-o50-r5"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 10.0,
+      "repetition": 5,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-052-async-baseline-c10-r5"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 50.0,
+      "repetition": 1,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-053-async-baseline-c50-r1"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 50.0,
+      "repetition": 3,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-054-async-baseline-o50-r3"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 25.0,
+      "repetition": 2,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-055-sync-baseline-o25-r2"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 100.0,
+      "repetition": 4,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-056-sync-baseline-c100-r4"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 50.0,
+      "repetition": 1,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-057-sync-baseline-o50-r1"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 200.0,
+      "repetition": 1,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-058-async-baseline-c200-r1"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 10.0,
+      "repetition": 2,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-059-sync-baseline-c10-r2"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 25.0,
+      "repetition": 4,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-060-sync-baseline-o25-r4"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 100.0,
+      "repetition": 4,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-061-async-baseline-o100-r4"
+    },
+    {
+      "mode": "async",
+      "scenario": "subscriber_outage",
+      "load_model": "open",
+      "level": 25.0,
+      "repetition": 2,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-062-async-subscriber_outage-o25-r2"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 100.0,
+      "repetition": 2,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-063-sync-baseline-o100-r2"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 50.0,
+      "repetition": 2,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-064-async-baseline-c50-r2"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 25.0,
+      "repetition": 2,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-065-async-baseline-o25-r2"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 10.0,
+      "repetition": 2,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-066-async-baseline-c10-r2"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 25.0,
+      "repetition": 4,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-067-async-baseline-o25-r4"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 10.0,
+      "repetition": 1,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-068-sync-baseline-c10-r1"
+    },
+    {
+      "mode": "async",
+      "scenario": "subscriber_outage",
+      "load_model": "open",
+      "level": 25.0,
+      "repetition": 3,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-069-async-subscriber_outage-o25-r3"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 200.0,
+      "repetition": 5,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-070-async-baseline-c200-r5"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 10.0,
+      "repetition": 5,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-071-async-baseline-o10-r5"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 10.0,
+      "repetition": 3,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-072-async-baseline-c10-r3"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 10.0,
+      "repetition": 3,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-073-async-baseline-o10-r3"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 200.0,
+      "repetition": 4,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-074-async-baseline-c200-r4"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 25.0,
+      "repetition": 5,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-075-async-baseline-o25-r5"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 50.0,
+      "repetition": 2,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-076-sync-baseline-c50-r2"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 10.0,
+      "repetition": 3,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-077-sync-baseline-c10-r3"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 100.0,
+      "repetition": 4,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-078-sync-baseline-o100-r4"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 200.0,
+      "repetition": 5,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-079-sync-baseline-c200-r5"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 10.0,
+      "repetition": 4,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-080-sync-baseline-c10-r4"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 100.0,
+      "repetition": 5,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-081-sync-baseline-c100-r5"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 200.0,
+      "repetition": 1,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-082-sync-baseline-c200-r1"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 10.0,
+      "repetition": 5,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-083-sync-baseline-c10-r5"
+    },
+    {
+      "mode": "async",
+      "scenario": "baseline",
+      "load_model": "closed",
+      "level": 50.0,
+      "repetition": 4,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-084-async-baseline-c50-r4"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 50.0,
+      "repetition": 2,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-085-sync-baseline-o50-r2"
+    },
+    {
+      "mode": "sync",
+      "scenario": "baseline",
+      "load_model": "open",
+      "level": 50.0,
+      "repetition": 4,
+      "n": 3000,
+      "warmup": 300,
+      "run_id": "full-20261203T025041-086-sync-baseline-o50-r4"
+    }
+  ],
+  "docker": {
+    "Name": "acree-production-vps",
+    "ServerVersion": "29.8.1",
+    "OperatingSystem": "Ubuntu 22.04.5 LTS",
+    "KernelVersion": "5.15.0-203-generic",
+    "NCPU": 8,
+    "MemTotal": 33650171904,
+    "Architecture": "x86_64"
+  },
+  "bench_and_stack_same_host": false,
+  "stack_remote": true,
+  "bench_host": {
+    "platform": "Linux-6.12.54-linuxkit-aarch64-with-glibc2.41",
+    "cpus": 4,
+    "label": ""
+  },
+  "clock": {
+    "db_minus_bench_ms": 15.071,
+    "db_rtt_ms": 52.469,
+    "http_rtt_ms_min": 62.212,
+    "http_rtt_ms_median": 101.668,
+    "measured_at": "2026-12-03 02:50:46.806681"
+  },
+  "containers": [
+    {
+      "name": "acree-decoupling-exp-subscriber-1",
+      "service": "subscriber",
+      "status": "running",
+      "image": "acree-decoupling-exp-subscriber",
+      "image_id": "sha256:a7f15797c730914881b16952cdbab6a57091c9cf61063557e6f41ea8ce5affd8",
+      "cpus_limit": 0,
+      "mem_limit": 0,
+      "env": {
+        "DB_NAME": "TEST_DB",
+        "DB_USER": "exp",
+        "REDIS_PORT": "6379",
+        "ALLOW_FAULTS": "1",
+        "DB_PASSWORD": "<set>",
+        "DB_PORT": "3306",
+        "REDIS_HOST": "redis",
+        "CLAIM_TTL_S": "60",
+        "DB_HOST": "db",
+        "CHART_WINDOW": "288",
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PHPIZE_DEPS": "autoconf \t\tdpkg-dev \t\tfile \t\tg++ \t\tgcc \t\tlibc-dev \t\tmake \t\tpkg-config \t\tre2c",
+        "PHP_INI_DIR": "/usr/local/etc/php",
+        "APACHE_CONFDIR": "/etc/apache2",
+        "APACHE_ENVVARS": "/etc/apache2/envvars",
+        "PHP_CFLAGS": "-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64",
+        "PHP_CPPFLAGS": "-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64",
+        "PHP_LDFLAGS": "-Wl,-O1 -pie",
+        "GPG_KEYS": "1198C0117593497A5EC5C199286AF1F9897469DC C28D937575603EB4ABB725861C0779DC5C0A9DE4 AFD8691FDAEDF03BDF6E460563F15A9B715376CA",
+        "PHP_VERSION": "8.3.37",
+        "PHP_URL": "https://www.php.net/distributions/php-8.3.37.tar.xz",
+        "PHP_ASC_URL": "https://www.php.net/distributions/php-8.3.37.tar.xz.asc",
+        "PHP_SHA256": "0237af84478b7a7649d3964153f1b8653d622550b846f56d63062de683fb86bb"
+      }
+    },
+    {
+      "name": "acree-decoupling-exp-subscriber-2",
+      "service": "subscriber",
+      "status": "running",
+      "image": "acree-decoupling-exp-subscriber",
+      "image_id": "sha256:a7f15797c730914881b16952cdbab6a57091c9cf61063557e6f41ea8ce5affd8",
+      "cpus_limit": 0,
+      "mem_limit": 0,
+      "env": {
+        "REDIS_PORT": "6379",
+        "DB_PORT": "3306",
+        "REDIS_HOST": "redis",
+        "ALLOW_FAULTS": "1",
+        "CHART_WINDOW": "288",
+        "DB_PASSWORD": "<set>",
+        "DB_NAME": "TEST_DB",
+        "CLAIM_TTL_S": "60",
+        "DB_HOST": "db",
+        "DB_USER": "exp",
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PHPIZE_DEPS": "autoconf \t\tdpkg-dev \t\tfile \t\tg++ \t\tgcc \t\tlibc-dev \t\tmake \t\tpkg-config \t\tre2c",
+        "PHP_INI_DIR": "/usr/local/etc/php",
+        "APACHE_CONFDIR": "/etc/apache2",
+        "APACHE_ENVVARS": "/etc/apache2/envvars",
+        "PHP_CFLAGS": "-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64",
+        "PHP_CPPFLAGS": "-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64",
+        "PHP_LDFLAGS": "-Wl,-O1 -pie",
+        "GPG_KEYS": "1198C0117593497A5EC5C199286AF1F9897469DC C28D937575603EB4ABB725861C0779DC5C0A9DE4 AFD8691FDAEDF03BDF6E460563F15A9B715376CA",
+        "PHP_VERSION": "8.3.37",
+        "PHP_URL": "https://www.php.net/distributions/php-8.3.37.tar.xz",
+        "PHP_ASC_URL": "https://www.php.net/distributions/php-8.3.37.tar.xz.asc",
+        "PHP_SHA256": "0237af84478b7a7649d3964153f1b8653d622550b846f56d63062de683fb86bb"
+      }
+    },
+    {
+      "name": "acree-decoupling-exp-reconciler-1",
+      "service": "reconciler",
+      "status": "running",
+      "image": "acree-decoupling-exp-reconciler",
+      "image_id": "sha256:2f22833493555a19041317bd34f8538f18f8b6ff73574cc2f8fd28025110e5c3",
+      "cpus_limit": 0,
+      "mem_limit": 0,
+      "env": {
+        "RECONCILE_GRACE_S": "30",
+        "ALLOW_FAULTS": "1",
+        "REDIS_HOST": "redis",
+        "RECONCILE_INTERVAL_S": "5",
+        "REDIS_PORT": "6379",
+        "DB_HOST": "db",
+        "DB_PASSWORD": "<set>",
+        "DB_PORT": "3306",
+        "CHART_WINDOW": "288",
+        "DB_USER": "exp",
+        "DB_NAME": "TEST_DB",
+        "CLAIM_TTL_S": "60",
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PHPIZE_DEPS": "autoconf \t\tdpkg-dev \t\tfile \t\tg++ \t\tgcc \t\tlibc-dev \t\tmake \t\tpkg-config \t\tre2c",
+        "PHP_INI_DIR": "/usr/local/etc/php",
+        "APACHE_CONFDIR": "/etc/apache2",
+        "APACHE_ENVVARS": "/etc/apache2/envvars",
+        "PHP_CFLAGS": "-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64",
+        "PHP_CPPFLAGS": "-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64",
+        "PHP_LDFLAGS": "-Wl,-O1 -pie",
+        "GPG_KEYS": "1198C0117593497A5EC5C199286AF1F9897469DC C28D937575603EB4ABB725861C0779DC5C0A9DE4 AFD8691FDAEDF03BDF6E460563F15A9B715376CA",
+        "PHP_VERSION": "8.3.37",
+        "PHP_URL": "https://www.php.net/distributions/php-8.3.37.tar.xz",
+        "PHP_ASC_URL": "https://www.php.net/distributions/php-8.3.37.tar.xz.asc",
+        "PHP_SHA256": "0237af84478b7a7649d3964153f1b8653d622550b846f56d63062de683fb86bb"
+      }
+    },
+    {
+      "name": "acree-decoupling-exp-hostmon-1",
+      "service": "hostmon",
+      "status": "running",
+      "image": "alpine:3.20",
+      "image_id": "sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc",
+      "cpus_limit": 0,
+      "mem_limit": 0,
+      "env": {
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+      }
+    },
+    {
+      "name": "acree-decoupling-exp-app-1",
+      "service": "app",
+      "status": "running",
+      "image": "acree-decoupling-exp-app",
+      "image_id": "sha256:7d68e8deffad7db48d0c8e71ef5473a8c199527f2b4f54b627600841b16a2c1e",
+      "cpus_limit": 0,
+      "mem_limit": 0,
+      "env": {
+        "CLAIM_TTL_S": "60",
+        "REDIS_HOST": "redis",
+        "ALLOW_FAULTS": "1",
+        "CHART_WINDOW": "288",
+        "DB_PASSWORD": "<set>",
+        "DB_HOST": "db",
+        "DB_PORT": "3306",
+        "REDIS_PORT": "6379",
+        "DB_USER": "exp",
+        "DB_NAME": "TEST_DB",
+        "APACHE_MAX_WORKERS": "150",
+        "APACHE_START_WORKERS": "20",
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PHPIZE_DEPS": "autoconf \t\tdpkg-dev \t\tfile \t\tg++ \t\tgcc \t\tlibc-dev \t\tmake \t\tpkg-config \t\tre2c",
+        "PHP_INI_DIR": "/usr/local/etc/php",
+        "APACHE_CONFDIR": "/etc/apache2",
+        "APACHE_ENVVARS": "/etc/apache2/envvars",
+        "PHP_CFLAGS": "-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64",
+        "PHP_CPPFLAGS": "-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64",
+        "PHP_LDFLAGS": "-Wl,-O1 -pie",
+        "GPG_KEYS": "1198C0117593497A5EC5C199286AF1F9897469DC C28D937575603EB4ABB725861C0779DC5C0A9DE4 AFD8691FDAEDF03BDF6E460563F15A9B715376CA",
+        "PHP_VERSION": "8.3.37",
+        "PHP_URL": "https://www.php.net/distributions/php-8.3.37.tar.xz",
+        "PHP_ASC_URL": "https://www.php.net/distributions/php-8.3.37.tar.xz.asc",
+        "PHP_SHA256": "0237af84478b7a7649d3964153f1b8653d622550b846f56d63062de683fb86bb"
+      }
+    },
+    {
+      "name": "acree-decoupling-exp-redis-1",
+      "service": "redis",
+      "status": "running",
+      "image": "redis:7.4-alpine",
+      "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+      "cpus_limit": 0,
+      "mem_limit": 0,
+      "env": {
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "REDIS_VERSION": "7.4.12"
+      }
+    },
+    {
+      "name": "acree-decoupling-exp-db-1",
+      "service": "db",
+      "status": "running",
+      "image": "mariadb:11.4",
+      "image_id": "sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
+      "cpus_limit": 0,
+      "mem_limit": 0,
+      "env": {
+        "MARIADB_ROOT_PASSWORD": "<set>",
+        "MARIADB_DATABASE": "TEST_DB",
+        "MARIADB_USER": "exp",
+        "MARIADB_PASSWORD": "<set>",
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "GOSU_VERSION": "1.20",
+        "LANG": "C.UTF-8",
+        "MARIADB_VERSION": "1:11.4.14+maria~ubu2404"
+      }
+    }
+  ],
+  "app_health": {
+    "ok": true,
+    "checks": {
+      "db": "ok",
+      "redis": "ok"
+    },
+    "php": "8.3.37",
+    "apache_max_workers": 150,
+    "chart_window": 288,
+    "allow_faults": true,
+    "hostname": "338dde91f59e"
+  },
+  "mariadb": {
+    "version": "11.4.14-MariaDB-ubu2404",
+    "variables": {
+      "innodb_buffer_pool_size": "1073741824",
+      "innodb_flush_log_at_trx_commit": "1",
+      "innodb_io_capacity": "200",
+      "log_bin": "OFF",
+      "max_connections": "1000",
+      "sync_binlog": "0",
+      "thread_handling": "one-thread-per-connection"
+    }
+  },
+  "redis": {
+    "version": "7.4.12",
+    "client_output_buffer_limit": {
+      "client-output-buffer-limit": "normal 0 0 0 slave 268435456 67108864 60 pubsub 33554432 8388608 60"
+    },
+    "maxmemory": {
+      "maxmemory": "0"
+    }
+  },
+  "bench": {
+    "python": "3.12.16",
+    "httpx": "0.28.1",
+    "pymysql": "1.4.6"
+  }
+}

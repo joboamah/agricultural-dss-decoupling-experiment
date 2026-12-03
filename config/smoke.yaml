@@ -1,0 +1,20 @@
+# Smoke test: a few small runs of every condition to check that everything works (about 5 minutes).
+# Too few requests and repetitions for conclusions.
+name: smoke
+seed: 20260707
+devices: 10
+chart_window: 288          # must match CHART_WINDOW in .env
+n: 150                     # measured requests per run
+warmup: 20                 # stored, excluded from statistics
+sample_interval_s: 1.0
+request_timeout_s: 60
+drain_timeout_s: 120
+cooldown_s: 3
+publish_skip_rate: 0.05
+outage: { at_s: 3, for_s: 5 }
+verify: { n: 40, concurrency: 4 }
+conditions:
+  - { scenario: baseline, load_model: closed, modes: [sync, async], levels: [10], repetitions: 2 }
+  - { scenario: baseline, load_model: open, modes: [sync, async], levels: [20], repetitions: 1 }
+  - { scenario: publish_skip, load_model: closed, modes: [async], levels: [10], repetitions: 1 }
+  - { scenario: subscriber_outage, load_model: open, modes: [async], levels: [20], repetitions: 1, n: 200 }

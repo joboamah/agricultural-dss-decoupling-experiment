@@ -1,0 +1,971 @@
+{
+  "run_id": "full-20261203T025041-030-sync-baseline-c50-r4",
+  "mode": "sync",
+  "scenario": "baseline",
+  "load_model": "closed",
+  "level": 50.0,
+  "repetition": 4,
+  "subscribers_configured": 2,
+  "requests_attempted": 3000,
+  "requests_http200": 3000,
+  "requests_failed_http": 0,
+  "requests_transport_errors": 0,
+  "async_published": null,
+  "persisted_records": 3000,
+  "completed_outputs": 3000,
+  "outputs_by_path": {
+    "sync": {
+      "n": 3000,
+      "duplicates": 0
+    }
+  },
+  "missing_outputs_at_end": 0,
+  "duplicate_completions": 0,
+  "faults_injected": 0,
+  "faults_recovered": 0,
+  "events": {},
+  "throughput_attempted_rps": 372.95026534168215,
+  "throughput_ack_rps": 372.95026534168215,
+  "throughput_completed_rps": 376.43364693549813,
+  "ack_latency_ms": {
+    "n": 3000,
+    "mean": 131.383286,
+    "p50": 121.4615,
+    "p95": 211.93609999999995,
+    "p99": 275.9547099999999,
+    "max": 352.412,
+    "included": 3000,
+    "excluded": 0,
+    "rule": "HTTP 200 only; non-200 answers and requests without an answer are excluded"
+  },
+  "ack_latency_bases": {
+    "http200_only": {
+      "n": 3000,
+      "mean": 131.383286,
+      "p50": 121.4615,
+      "p95": 211.93609999999995,
+      "p99": 275.9547099999999,
+      "max": 352.412,
+      "included": 3000,
+      "excluded": 0,
+      "rule": "HTTP 200 only; non-200 answers and requests without an answer are excluded"
+    },
+    "all_answered": {
+      "n": 3000,
+      "mean": 131.383286,
+      "p50": 121.4615,
+      "p95": 211.93609999999995,
+      "p99": 275.9547099999999,
+      "max": 352.412,
+      "included": 3000,
+      "excluded": 0,
+      "rule": "every request that got an HTTP answer (any status); requests without an answer are excluded"
+    },
+    "all_attempts": {
+      "n": 3000,
+      "mean": 131.383286,
+      "p50": 121.4615,
+      "p95": 211.93609999999995,
+      "p99": 275.9547099999999,
+      "max": 352.412,
+      "included": 3000,
+      "excluded": 0,
+      "rule": "every measured request; a timeout or connection error counts with the time until the error"
+    }
+  },
+  "statistics_basis": {
+    "ack_latency_ms": "HTTP 200 only (see ack_latency_bases for all answered / all attempts)",
+    "completion_latency_ms": "observations with a completed chart output; uncompleted ones are counted in missing_outputs_at_end; the database-minus-bench clock offset measured at the start of the run (clock.json) is subtracted",
+    "throughput_attempted_rps": "all measured requests / measured window",
+    "throughput_ack_rps": "HTTP 200 / measured window",
+    "throughput_completed_rps": "completed chart outputs / (last completion - first send)",
+    "warmup": "first 300 requests stored but excluded from every statistic"
+  },
+  "completion_latency_ms": {
+    "n": 3000,
+    "mean": 85.41786933333334,
+    "p50": 74.4545,
+    "p95": 165.09434999999996,
+    "p99": 224.52743999999936,
+    "max": 303.03299999999996
+  },
+  "completion_latency_raw_ms": {
+    "n": 3000,
+    "mean": 99.36886933333334,
+    "p50": 88.4055,
+    "p95": 179.04534999999996,
+    "p99": 238.47843999999935,
+    "max": 316.984
+  },
+  "clock": {
+    "db_minus_bench_ms": 13.951,
+    "db_rtt_ms": 54.044,
+    "http_rtt_ms_min": 62.817,
+    "http_rtt_ms_median": 64.526,
+    "measured_at": "2026-12-03 08:27:34.665866"
+  },
+  "processing_lag_ms": {
+    "n": 3000,
+    "mean": 27.95826566666667,
+    "p50": 21.957,
+    "p95": 64.69149999999998,
+    "p99": 92.06874999999998,
+    "max": 151.197
+  },
+  "recovery_lag_ms": {
+    "n": 0,
+    "mean": null,
+    "p50": null,
+    "p95": null,
+    "p99": null,
+    "max": null
+  },
+  "drain_s": -0.15323185920715332,
+  "backlog_max_during_load": -8,
+  "backlog_slope_rps": -2.6376290832497555,
+  "subscribers_seen_min": 2,
+  "subscribers_seen_max": 2,
+  "effective_concurrency_mean": 50.0,
+  "effective_concurrency_max": 50,
+  "littles_law_concurrency": 48.99943137516211,
+  "schedule_lateness_s": null,
+  "load_duration_s": 8.870068999999999,
+  "resources": {
+    "app": {
+      "cpu_pct_mean": 260.44655494383267,
+      "cpu_pct_max": 421.9556972111554,
+      "mem_mb_max": 508.60546875
+    },
+    "db": {
+      "cpu_pct_mean": 85.76785032694575,
+      "cpu_pct_max": 139.11,
+      "mem_mb_max": 664.08203125
+    },
+    "hostmon": {
+      "cpu_pct_mean": 3.5485652860334764,
+      "cpu_pct_max": 5.45643537414966,
+      "mem_mb_max": 0.26171875
+    },
+    "reconciler": {
+      "cpu_pct_mean": 0.005284339457567805,
+      "cpu_pct_max": 0.031706036745406826,
+      "mem_mb_max": 9.04296875
+    },
+    "redis": {
+      "cpu_pct_mean": 1.1920088874856687,
+      "cpu_pct_max": 4.467490144546649,
+      "mem_mb_max": 9.22265625
+    },
+    "subscriber": {
+      "cpu_pct_mean": 0.0,
+      "cpu_pct_max": 0.0,
+      "mem_mb_max": 11.1640625
+    }
+  },
+  "resources_all": {
+    "apache|busy_workers": {
+      "mean": 34.333333333333336,
+      "min": 1.0,
+      "max": 51.0,
+      "n": 12
+    },
+    "apache|cpu_load": {
+      "mean": 2.3252091666666668,
+      "min": 2.27176,
+      "max": 2.36297,
+      "n": 12
+    },
+    "apache|idle_workers": {
+      "mean": 115.66666666666667,
+      "min": 99.0,
+      "max": 149.0,
+      "n": 12
+    },
+    "apache|req_per_s_since_start": {
+      "mean": 2.9761841666666666,
+      "min": 2.9215,
+      "max": 3.01532,
+      "n": 12
+    },
+    "apache|requests_per_s": {
+      "mean": 304.74434348993526,
+      "min": 0.9136117853912867,
+      "max": 414.67862902046403,
+      "n": 12
+    },
+    "bench_host|cpu_pct": {
+      "mean": 13.537504884380239,
+      "min": 3.015075376884424,
+      "max": 17.500000000000004,
+      "n": 11
+    },
+    "bench_host|iowait_pct": {
+      "mean": 0.04556875285518502,
+      "min": 0.0,
+      "max": 0.25125628140703515,
+      "n": 11
+    },
+    "bench_host|load1": {
+      "mean": 1.1358333333333335,
+      "min": 1.09,
+      "max": 1.18,
+      "n": 12
+    },
+    "bench_host|load5": {
+      "mean": 1.4183333333333332,
+      "min": 1.41,
+      "max": 1.43,
+      "n": 12
+    },
+    "bench_host|mem_available_mb": {
+      "mean": 5383.345052083333,
+      "min": 5371.4921875,
+      "max": 5403.78125,
+      "n": 12
+    },
+    "bench_host|mem_total_mb": {
+      "mean": 7837.57421875,
+      "min": 7837.57421875,
+      "max": 7837.57421875,
+      "n": 12
+    },
+    "bench_host|mem_used_mb": {
+      "mean": 2454.2291666666665,
+      "min": 2433.79296875,
+      "max": 2466.08203125,
+      "n": 12
+    },
+    "bench_host|net_rx_mbps": {
+      "mean": 1.3966179222667237,
+      "min": 0.0,
+      "max": 2.0274485609087947,
+      "n": 12
+    },
+    "bench_host|net_tx_mbps": {
+      "mean": 1.8801670255912144,
+      "min": 0.0,
+      "max": 2.872557283742849,
+      "n": 12
+    },
+    "bench_host|swap_used_mb": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 12
+    },
+    "container:app#1|blk_read_mb": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:app#1|blk_write_mb": {
+      "mean": 0.00390625,
+      "min": 0.00390625,
+      "max": 0.00390625,
+      "n": 6
+    },
+    "container:app#1|cpu_pct": {
+      "mean": 260.44655494383267,
+      "min": 0.01480745341614907,
+      "max": 421.9556972111554,
+      "n": 6
+    },
+    "container:app#1|mem_limit_mb": {
+      "mean": 32091.3046875,
+      "min": 32091.3046875,
+      "max": 32091.3046875,
+      "n": 6
+    },
+    "container:app#1|mem_mb": {
+      "mean": 507.9016927083333,
+      "min": 507.26171875,
+      "max": 508.60546875,
+      "n": 6
+    },
+    "container:app#1|net_rx_mb": {
+      "mean": 3840.6406445503235,
+      "min": 3711.618803024292,
+      "max": 3917.5602502822876,
+      "n": 6
+    },
+    "container:app#1|net_rx_mbps": {
+      "mean": 142.1316471275513,
+      "min": 0.0,
+      "max": 272.38056412787716,
+      "n": 6
+    },
+    "container:app#1|net_tx_mb": {
+      "mean": 274.56085952123004,
+      "min": 269.3028621673584,
+      "max": 277.7158498764038,
+      "n": 6
+    },
+    "container:app#1|net_tx_mbps": {
+      "mean": 5.8061920035470225,
+      "min": 0.0,
+      "max": 11.210893751420999,
+      "n": 6
+    },
+    "container:app#1|pids": {
+      "mean": 151.0,
+      "min": 151.0,
+      "max": 151.0,
+      "n": 6
+    },
+    "container:db#1|blk_read_mb": {
+      "mean": 45.994140625,
+      "min": 45.994140625,
+      "max": 45.994140625,
+      "n": 6
+    },
+    "container:db#1|blk_write_mb": {
+      "mean": 1001.2549641927084,
+      "min": 998.6826171875,
+      "max": 1002.89013671875,
+      "n": 6
+    },
+    "container:db#1|cpu_pct": {
+      "mean": 85.76785032694575,
+      "min": 1.0108281829419035,
+      "max": 139.11,
+      "n": 6
+    },
+    "container:db#1|mem_limit_mb": {
+      "mean": 32091.3046875,
+      "min": 32091.3046875,
+      "max": 32091.3046875,
+      "n": 6
+    },
+    "container:db#1|mem_mb": {
+      "mean": 662.8645833333334,
+      "min": 661.34375,
+      "max": 664.08203125,
+      "n": 6
+    },
+    "container:db#1|net_rx_mb": {
+      "mean": 514.3268335660299,
+      "min": 509.7057065963745,
+      "max": 517.1172180175781,
+      "n": 6
+    },
+    "container:db#1|net_rx_mbps": {
+      "mean": 5.094385302476628,
+      "min": 0.0,
+      "max": 9.753709730532792,
+      "n": 6
+    },
+    "container:db#1|net_tx_mb": {
+      "mean": 8088.271833737691,
+      "min": 7960.775094985962,
+      "max": 8164.290782928467,
+      "n": 6
+    },
+    "container:db#1|net_tx_mbps": {
+      "mean": 139.95795180136366,
+      "min": 0.0,
+      "max": 267.8818093798865,
+      "n": 6
+    },
+    "container:db#1|pids": {
+      "mean": 134.66666666666666,
+      "min": 134.0,
+      "max": 135.0,
+      "n": 6
+    },
+    "container:hostmon#1|blk_read_mb": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:hostmon#1|blk_write_mb": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:hostmon#1|cpu_pct": {
+      "mean": 3.5485652860334764,
+      "min": 0.0,
+      "max": 5.45643537414966,
+      "n": 6
+    },
+    "container:hostmon#1|mem_limit_mb": {
+      "mean": 32091.3046875,
+      "min": 32091.3046875,
+      "max": 32091.3046875,
+      "n": 6
+    },
+    "container:hostmon#1|mem_mb": {
+      "mean": 0.259765625,
+      "min": 0.2578125,
+      "max": 0.26171875,
+      "n": 6
+    },
+    "container:hostmon#1|net_rx_mb": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:hostmon#1|net_rx_mbps": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:hostmon#1|net_tx_mb": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:hostmon#1|net_tx_mbps": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:hostmon#1|pids": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 6
+    },
+    "container:reconciler#1|blk_read_mb": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:reconciler#1|blk_write_mb": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:reconciler#1|cpu_pct": {
+      "mean": 0.005284339457567805,
+      "min": 0.0,
+      "max": 0.031706036745406826,
+      "n": 6
+    },
+    "container:reconciler#1|mem_limit_mb": {
+      "mean": 32091.3046875,
+      "min": 32091.3046875,
+      "max": 32091.3046875,
+      "n": 6
+    },
+    "container:reconciler#1|mem_mb": {
+      "mean": 9.039713541666666,
+      "min": 9.0390625,
+      "max": 9.04296875,
+      "n": 6
+    },
+    "container:reconciler#1|net_rx_mb": {
+      "mean": 104.36161804199219,
+      "min": 104.36093139648438,
+      "max": 104.3619613647461,
+      "n": 6
+    },
+    "container:reconciler#1|net_rx_mbps": {
+      "mean": 0.0007135291305867317,
+      "min": 0.0,
+      "max": 0.002163953288095004,
+      "n": 6
+    },
+    "container:reconciler#1|net_tx_mb": {
+      "mean": 7.415960947672526,
+      "min": 7.415069580078125,
+      "max": 7.416406631469727,
+      "n": 6
+    },
+    "container:reconciler#1|net_tx_mbps": {
+      "mean": 0.0009262665195209239,
+      "min": 0.0,
+      "max": 0.0028091319536196254,
+      "n": 6
+    },
+    "container:reconciler#1|pids": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 6
+    },
+    "container:redis#1|blk_read_mb": {
+      "mean": 5.58203125,
+      "min": 5.58203125,
+      "max": 5.58203125,
+      "n": 6
+    },
+    "container:redis#1|blk_write_mb": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:redis#1|cpu_pct": {
+      "mean": 1.1920088874856687,
+      "min": 0.46802453987730064,
+      "max": 4.467490144546649,
+      "n": 6
+    },
+    "container:redis#1|mem_limit_mb": {
+      "mean": 32091.3046875,
+      "min": 32091.3046875,
+      "max": 32091.3046875,
+      "n": 6
+    },
+    "container:redis#1|mem_mb": {
+      "mean": 9.197265625,
+      "min": 9.1796875,
+      "max": 9.22265625,
+      "n": 6
+    },
+    "container:redis#1|net_rx_mb": {
+      "mean": 49.47611856460571,
+      "min": 49.47370624542236,
+      "max": 49.478288650512695,
+      "n": 6
+    },
+    "container:redis#1|net_rx_mbps": {
+      "mean": 0.0030986523974579905,
+      "min": 0.0,
+      "max": 0.004543726393713364,
+      "n": 6
+    },
+    "container:redis#1|net_tx_mb": {
+      "mean": 62.422704537709556,
+      "min": 62.38463878631592,
+      "max": 62.45448017120361,
+      "n": 6
+    },
+    "container:redis#1|net_tx_mbps": {
+      "mean": 0.04755147835939649,
+      "min": 0.0,
+      "max": 0.07189684378462348,
+      "n": 6
+    },
+    "container:redis#1|pids": {
+      "mean": 6.0,
+      "min": 6.0,
+      "max": 6.0,
+      "n": 6
+    },
+    "container:subscriber#1|blk_read_mb": {
+      "mean": 1.03515625,
+      "min": 1.03515625,
+      "max": 1.03515625,
+      "n": 6
+    },
+    "container:subscriber#1|blk_write_mb": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:subscriber#1|cpu_pct": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:subscriber#1|mem_limit_mb": {
+      "mean": 32091.3046875,
+      "min": 32091.3046875,
+      "max": 32091.3046875,
+      "n": 6
+    },
+    "container:subscriber#1|mem_mb": {
+      "mean": 11.1640625,
+      "min": 11.1640625,
+      "max": 11.1640625,
+      "n": 6
+    },
+    "container:subscriber#1|net_rx_mb": {
+      "mean": 886.6991672515869,
+      "min": 886.6991672515869,
+      "max": 886.6991672515869,
+      "n": 6
+    },
+    "container:subscriber#1|net_rx_mbps": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:subscriber#1|net_tx_mb": {
+      "mean": 21.722877502441406,
+      "min": 21.722877502441406,
+      "max": 21.722877502441406,
+      "n": 6
+    },
+    "container:subscriber#1|net_tx_mbps": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:subscriber#1|pids": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 6
+    },
+    "container:subscriber#2|blk_read_mb": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:subscriber#2|blk_write_mb": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:subscriber#2|cpu_pct": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:subscriber#2|mem_limit_mb": {
+      "mean": 32091.3046875,
+      "min": 32091.3046875,
+      "max": 32091.3046875,
+      "n": 6
+    },
+    "container:subscriber#2|mem_mb": {
+      "mean": 10.07421875,
+      "min": 10.07421875,
+      "max": 10.07421875,
+      "n": 6
+    },
+    "container:subscriber#2|net_rx_mb": {
+      "mean": 810.7046298980713,
+      "min": 810.7046298980713,
+      "max": 810.7046298980713,
+      "n": 6
+    },
+    "container:subscriber#2|net_rx_mbps": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:subscriber#2|net_tx_mb": {
+      "mean": 20.180453300476074,
+      "min": 20.180453300476074,
+      "max": 20.180453300476074,
+      "n": 6
+    },
+    "container:subscriber#2|net_tx_mbps": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 6
+    },
+    "container:subscriber#2|pids": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 6
+    },
+    "host|cpu_pct": {
+      "mean": 76.02739951562019,
+      "min": 64.69849246231156,
+      "max": 86.66666666666667,
+      "n": 8
+    },
+    "host|iowait_pct": {
+      "mean": 5.098951107727038,
+      "min": 2.962962962962963,
+      "max": 6.407035175879397,
+      "n": 8
+    },
+    "host|load1": {
+      "mean": 1.7400000000000002,
+      "min": 1.54,
+      "max": 1.9,
+      "n": 9
+    },
+    "host|load5": {
+      "mean": 2.238888888888889,
+      "min": 2.2,
+      "max": 2.27,
+      "n": 9
+    },
+    "host|mem_available_mb": {
+      "mean": 21690.15842013889,
+      "min": 21683.859375,
+      "max": 21696.609375,
+      "n": 9
+    },
+    "host|mem_total_mb": {
+      "mean": 32091.3046875,
+      "min": 32091.3046875,
+      "max": 32091.3046875,
+      "n": 9
+    },
+    "host|mem_used_mb": {
+      "mean": 10401.146267361111,
+      "min": 10394.6953125,
+      "max": 10407.4453125,
+      "n": 9
+    },
+    "host|net_rx_mbps": {
+      "mean": 2.405117780063875,
+      "min": 0.0,
+      "max": 3.1454976773696175,
+      "n": 9
+    },
+    "host|net_tx_mbps": {
+      "mean": 1.3740831907280997,
+      "min": 0.0,
+      "max": 1.6989236724533976,
+      "n": 9
+    },
+    "host|swap_used_mb": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 9
+    },
+    "mariadb|Aborted_connects": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 11
+    },
+    "mariadb|Aborted_connects_per_s": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 11
+    },
+    "mariadb|Bytes_received": {
+      "mean": 346623425.6363636,
+      "min": 343856428.0,
+      "max": 348754980.0,
+      "n": 11
+    },
+    "mariadb|Bytes_received_per_s": {
+      "mean": 488213.67045630526,
+      "min": 650.4956670002433,
+      "max": 642629.3310584401,
+      "n": 11
+    },
+    "mariadb|Bytes_sent": {
+      "mean": 8284114279.636364,
+      "min": 8132845024.0,
+      "max": 8399550425.0,
+      "n": 11
+    },
+    "mariadb|Bytes_sent_per_s": {
+      "mean": 26577990.619719394,
+      "min": 746.6031139131876,
+      "max": 34527951.4055971,
+      "n": 11
+    },
+    "mariadb|Com_insert": {
+      "mean": 496463.0909090909,
+      "min": 492765.0,
+      "max": 499289.0,
+      "n": 11
+    },
+    "mariadb|Com_insert_per_s": {
+      "mean": 650.1394076328586,
+      "min": 1.0116573359257284,
+      "max": 839.5536316398246,
+      "n": 11
+    },
+    "mariadb|Com_select": {
+      "mean": 229598.9090909091,
+      "min": 225898.0,
+      "max": 232425.0,
+      "n": 11
+    },
+    "mariadb|Com_select_per_s": {
+      "mean": 650.4402313713005,
+      "min": 1.0116573359257284,
+      "max": 842.5520374671098,
+      "n": 11
+    },
+    "mariadb|Connection_errors_max_connections": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 11
+    },
+    "mariadb|Connection_errors_max_connections_per_s": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 11
+    },
+    "mariadb|Innodb_buffer_pool_wait_free": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 11
+    },
+    "mariadb|Innodb_data_fsyncs": {
+      "mean": 452694.1818181818,
+      "min": 450890.0,
+      "max": 454156.0,
+      "n": 11
+    },
+    "mariadb|Innodb_data_fsyncs_per_s": {
+      "mean": 325.26403873956946,
+      "min": 1.0116573359257284,
+      "max": 453.75874852914336,
+      "n": 11
+    },
+    "mariadb|Innodb_row_lock_time": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 11
+    },
+    "mariadb|Innodb_row_lock_time_per_s": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 11
+    },
+    "mariadb|Innodb_row_lock_waits": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 11
+    },
+    "mariadb|Innodb_row_lock_waits_per_s": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 11
+    },
+    "mariadb|Max_used_connections": {
+      "mean": 146.0,
+      "min": 146.0,
+      "max": 146.0,
+      "n": 11
+    },
+    "mariadb|Questions": {
+      "mean": 844559.7272727273,
+      "min": 835309.0,
+      "max": 851637.0,
+      "n": 11
+    },
+    "mariadb|Questions_per_s": {
+      "mean": 1627.1301967760864,
+      "min": 3.0349720077771853,
+      "max": 2101.8824849268467,
+      "n": 11
+    },
+    "mariadb|Slow_queries": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 11
+    },
+    "mariadb|Slow_queries_per_s": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 11
+    },
+    "mariadb|Threads_connected": {
+      "mean": 20.545454545454547,
+      "min": 7.0,
+      "max": 38.0,
+      "n": 11
+    },
+    "mariadb|Threads_running": {
+      "mean": 4.7272727272727275,
+      "min": 1.0,
+      "max": 10.0,
+      "n": 11
+    },
+    "redis|blocked_clients": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 12
+    },
+    "redis|client_recent_max_output_buffer": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 12
+    },
+    "redis|commands_per_s": {
+      "mean": 3.5342012373576805,
+      "min": 2.8891365593249527,
+      "max": 6.87135507914264,
+      "n": 12
+    },
+    "redis|connected_clients": {
+      "mean": 6.916666666666667,
+      "min": 6.0,
+      "max": 7.0,
+      "n": 12
+    },
+    "redis|evicted_keys": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 12
+    },
+    "redis|instantaneous_ops_per_sec": {
+      "mean": 2.4166666666666665,
+      "min": 2.0,
+      "max": 4.0,
+      "n": 12
+    },
+    "redis|pubsub_channels": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 12
+    },
+    "redis|pubsub_clients": {
+      "mean": 2.0,
+      "min": 2.0,
+      "max": 2.0,
+      "n": 12
+    },
+    "redis|pubsub_omem_max_bytes": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 12
+    },
+    "redis|rejected_connections": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 12
+    },
+    "redis|total_commands_processed": {
+      "mean": 179008.33333333334,
+      "min": 178989.0,
+      "max": 179026.0,
+      "n": 12
+    },
+    "redis|used_memory": {
+      "mean": 1235293.3333333333,
+      "min": 1224632.0,
+      "max": 1239432.0,
+      "n": 12
+    },
+    "sampler|error_once": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 2
+    }
+  }
+}

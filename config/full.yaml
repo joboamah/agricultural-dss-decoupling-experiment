@@ -1,0 +1,23 @@
+# Full experiment: every condition with 5 repetitions. About 4-6 hours; run on an isolated machine
+# (see README: two-machine setup), not on a production server.
+name: full
+seed: 20260707
+devices: 25
+chart_window: 288          # 24 h at 5-minute steps; must match CHART_WINDOW in .env
+n: 3000                    # measured requests per run (the original design used 1,000)
+warmup: 300                # stored, excluded from statistics (startup effects)
+sample_interval_s: 1.0
+request_timeout_s: 60
+drain_timeout_s: 900
+cooldown_s: 20
+publish_skip_rate: 0.05    # publish_skip: 5 % of requests behave as if the process died after the write
+outage: { at_s: 20, for_s: 30 }   # subscriber_outage: subscribers stopped 20 s into the load, for 30 s
+verify: { n: 200, concurrency: 10 }
+conditions:
+  # Fixed concurrency (closed model); 5 independent repetitions.
+  - { scenario: baseline, load_model: closed, modes: [sync, async], levels: [10, 50, 100, 200], repetitions: 5 }
+  # Does each design keep pace with a given ingestion rate? (open model, fixed arrival rate)
+  - { scenario: baseline, load_model: open, modes: [sync, async], levels: [10, 25, 50, 100], repetitions: 5 }
+  # Missed work and its recovery (async only).
+  - { scenario: publish_skip, load_model: closed, modes: [async], levels: [50], repetitions: 3 }
+  - { scenario: subscriber_outage, load_model: open, modes: [async], levels: [25], repetitions: 3 }

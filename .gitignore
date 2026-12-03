@@ -1,0 +1,10 @@
+.env
+.DS_Store
+__pycache__/
+*.pyc
+
+# Results: only the experiment reported in the paper is committed. The originals of files in which the
+# server's host name was replaced are kept locally (*.with-hostname.json) and in TEST_DB.
+results/*
+!results/full-20261203T025041/
+results/**/*.with-hostname.json

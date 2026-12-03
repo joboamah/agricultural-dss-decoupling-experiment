@@ -1,0 +1,7 @@
+{
+  "db_minus_bench_ms": 55.964,
+  "db_rtt_ms": 52.014,
+  "http_rtt_ms_min": 55.968,
+  "http_rtt_ms_median": 72.527,
+  "measured_at": "2026-12-03 10:22:46.561284"
+}

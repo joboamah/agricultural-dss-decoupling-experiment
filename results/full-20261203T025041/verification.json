@@ -1,0 +1,8 @@
+{
+  "sync_run": "full-20261203T025041-verify-sync",
+  "async_run": "full-20261203T025041-verify-async",
+  "compared": 200,
+  "identical": 200,
+  "different_or_missing": 0,
+  "passed": true
+}

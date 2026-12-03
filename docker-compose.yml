@@ -1,0 +1,119 @@
+# Decoupled-ingestion experiment: an isolated stack (own MariaDB with TEST_DB, own Redis, the two
+# endpoints, subscribers, reconciler) plus the bench container (load generator, samplers, analysis).
+# Settings come from .env (created by ./run.sh from .env.example). Nothing here touches another system
+# unless DB_HOST/REDIS_HOST in .env point at one.
+name: acree-decoupling-exp
+
+x-app-env: &app-env
+  DB_HOST: ${DB_HOST:-db}
+  DB_PORT: ${DB_PORT:-3306}
+  DB_NAME: TEST_DB
+  DB_USER: ${DB_USER:-exp}
+  DB_PASSWORD: ${DB_PASSWORD:?set in .env}
+  REDIS_HOST: ${REDIS_HOST:-redis}
+  REDIS_PORT: ${REDIS_PORT:-6379}
+  CHART_WINDOW: ${CHART_WINDOW:-288}
+  ALLOW_FAULTS: "1"
+  CLAIM_TTL_S: ${CLAIM_TTL_S:-60}
+
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set in .env}
+      MARIADB_DATABASE: TEST_DB
+      MARIADB_USER: ${DB_USER:-exp}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?set in .env}
+    command:
+      [
+        "--max-connections=1000",
+        "--innodb-buffer-pool-size=1G",
+        "--innodb-flush-log-at-trx-commit=1",
+      ]
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/10-schema.sql:ro
+    ports: ["127.0.0.1:${DB_HOST_PORT:-13306}:3306"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 30
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports: ["127.0.0.1:${REDIS_HOST_PORT:-16379}:6379"] # for a bench on another machine (through the SSH tunnel)
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+
+  app:
+    build: ./app
+    environment:
+      <<: *app-env
+      APACHE_MAX_WORKERS: ${APACHE_MAX_WORKERS:-150}
+      APACHE_START_WORKERS: ${APACHE_START_WORKERS:-20}
+    ports: ["127.0.0.1:${APP_HOST_PORT:-18080}:80"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  subscriber:
+    build: ./app
+    command: ["php", "/srv/exp/workers/subscriber.php"]
+    environment: *app-env
+    deploy:
+      replicas: ${SUBSCRIBERS:-2}
+    stop_grace_period: 2s
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  reconciler:
+    build: ./app
+    command: ["php", "/srv/exp/workers/reconciler.php"]
+    environment:
+      <<: *app-env
+      RECONCILE_INTERVAL_S: ${RECONCILE_INTERVAL_S:-5}
+      RECONCILE_GRACE_S: ${RECONCILE_GRACE_S:-30}
+    stop_grace_period: 2s
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  # Read-only view of the server's /proc on the host network, so a bench on another machine can sample the server's
+  # CPU, load, memory and network through Docker (see docker-compose.remote-bench.yml). Does nothing else.
+  hostmon:
+    image: alpine:3.20
+    command: ["sleep", "infinity"]
+    network_mode: host
+    volumes:
+      - /proc:/host/proc:ro
+    stop_grace_period: 1s
+
+  bench:
+    build: ./bench
+    profiles: ["bench"]
+    environment:
+      DB_HOST: ${DB_HOST:-db}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_USER: ${DB_USER:-exp}
+      DB_PASSWORD: ${DB_PASSWORD:?set in .env}
+      DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-}
+      REDIS_HOST: ${REDIS_HOST:-redis}
+      REDIS_PORT: ${REDIS_PORT:-6379}
+      TARGET_URL: ${TARGET_URL:-http://app}
+      COMPOSE_PROJECT: acree-decoupling-exp
+      RESULTS_DIR: /results
+      HOST_LABEL: ${HOST_LABEL:-}
+    volumes:
+      - ./results:/results
+      - ./config:/config:ro
+      - ./db:/db:ro
+      - /var/run/docker.sock:/var/run/docker.sock # stop/start subscribers, container stats
+      - /proc:/host/proc:ro # host CPU, load, memory, network
+    depends_on:
+      app: { condition: service_started }
+
+volumes:
+  dbdata:
